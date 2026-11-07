@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Order, OrderStatus, Pagination } from "@/types";
 import * as orderService from "@/services/orderService";
 import { normalizeError } from "@/utils/errorHandler";
+import { NEW_ORDERS_EVENT } from "@/hooks/useOrderNotifications";
 
 export type SortOption = "newest" | "oldest" | "highest" | "lowest";
 
@@ -93,6 +94,12 @@ export function useOrders() {
   }, []);
 
   const refetch = useCallback(() => setVersion((v) => v + 1), []);
+
+  // Pick up orders placed while this list is open (see useOrderNotifications).
+  useEffect(() => {
+    window.addEventListener(NEW_ORDERS_EVENT, refetch);
+    return () => window.removeEventListener(NEW_ORDERS_EVENT, refetch);
+  }, [refetch]);
 
   return useMemo(
     () => ({ orders, pagination, isLoading, error, filters, updateFilters, refetch }),

@@ -6,6 +6,7 @@ import type { CategoryPayload } from "@/services/categoryService";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
+import { ImageUploadField } from "@/components/ui/ImageUploadField";
 
 export function CategoryForm({
   initialData,
@@ -66,14 +67,7 @@ export function CategoryForm({
         disabled={isSubmitting}
       />
 
-      <Input
-        label="Image URL"
-        name="image"
-        placeholder="https://..."
-        value={image}
-        onChange={(event) => setImage(event.target.value)}
-        disabled={isSubmitting}
-      />
+      <ImageUploadField value={image} onChange={setImage} disabled={isSubmitting} />
 
       <label className="flex items-center gap-2 text-sm text-slate-700">
         <input

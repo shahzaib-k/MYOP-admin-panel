@@ -37,6 +37,9 @@ export interface Food {
   updatedAt: string;
 }
 
+export type PaymentMethod = "cod" | "card";
+export type PaymentStatus = "pending" | "paid" | "failed";
+
 export type OrderStatus = "pending" | "preparing" | "completed" | "cancelled";
 
 export interface OrderItem {
@@ -63,10 +66,26 @@ export interface Order {
   totalPrice: number;
   budget: number | null;
   remainingBudget: number | null;
+  // Absent on orders placed before online payments existed (treated as cash).
+  paymentMethod?: PaymentMethod;
+  paymentStatus?: PaymentStatus;
   status: OrderStatus;
   statusHistory: OrderStatusHistoryEntry[];
   createdAt: string;
   updatedAt: string;
+}
+
+// Client-side only: built from polled orders, not a backend resource.
+export interface OrderNotification {
+  orderId: string;
+  customerName: string;
+  totalPrice: number;
+  itemCount: number;
+  paymentMethod?: PaymentMethod;
+  /** Kept in sync on every poll so pending orders can be highlighted. */
+  status: OrderStatus;
+  createdAt: string;
+  read: boolean;
 }
 
 export interface Pagination {

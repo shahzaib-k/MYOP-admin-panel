@@ -18,8 +18,8 @@ export function StatCard({
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <p className="text-sm font-medium text-slate-500">{label}</p>
+    <div className="rounded-xl border border-slate-200 border-t-2 border-t-amber-400 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
       <p className={clsx("mt-2 text-3xl font-bold", accentClasses[accent])}>{value}</p>
     </div>
   );

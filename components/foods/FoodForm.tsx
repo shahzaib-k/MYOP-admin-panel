@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
+import { ImageUploadField } from "@/components/ui/ImageUploadField";
 
 interface FieldErrors {
   name?: string;
@@ -50,7 +51,7 @@ export function FoodForm({
       nextErrors.price = "Enter a valid positive price";
     }
     if (!category) nextErrors.category = "Category is required";
-    if (!image.trim()) nextErrors.image = "Image URL is required";
+    if (!image.trim()) nextErrors.image = "Please upload an image";
     if (!description.trim()) nextErrors.description = "Description is required";
 
     setErrors(nextErrors);
@@ -137,27 +138,12 @@ export function FoodForm({
         disabled={isSubmitting}
       />
 
-      <Input
-        label="Image URL"
-        name="image"
-        placeholder="https://..."
+      <ImageUploadField
         value={image}
-        onChange={(event) => setImage(event.target.value)}
+        onChange={setImage}
         error={errors.image}
         disabled={isSubmitting}
       />
-
-      {image.trim() && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={image.trim()}
-          alt="Preview"
-          className="h-24 w-24 rounded-lg border border-slate-200 object-cover"
-          onError={(event) => {
-            event.currentTarget.style.display = "none";
-          }}
-        />
-      )}
 
       <label className="flex items-start gap-3 rounded-lg border border-slate-200 px-3 py-3 text-sm">
         <input

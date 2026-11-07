@@ -1,4 +1,5 @@
 import type { Order } from "@/types";
+import { PaymentBadge, paymentMethodLabel } from "@/components/orders/PaymentBadge";
 import { OrderStatusBadge } from "@/components/orders/OrderStatusBadge";
 import { formatCurrency, formatDate } from "@/utils/formatters";
 
@@ -14,6 +15,13 @@ export function OrderDetails({ order }: { order: Order }) {
           <p className="text-sm font-medium text-slate-500">Status</p>
           <div className="mt-1">
             <OrderStatusBadge status={order.status} />
+          </div>
+        </div>
+        <Field label="Payment Method" value={paymentMethodLabel(order.paymentMethod)} />
+        <div>
+          <p className="text-sm font-medium text-slate-500">Payment Status</p>
+          <div className="mt-1">
+            <PaymentBadge status={order.paymentStatus} />
           </div>
         </div>
         <Field label="Budget" value={order.budget !== null ? formatCurrency(order.budget) : "Not set"} />
